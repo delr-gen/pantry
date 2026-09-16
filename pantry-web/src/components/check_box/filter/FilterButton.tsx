@@ -1,6 +1,6 @@
 import { Button } from "react-bootstrap";
 
-interface SearchRecipesFromSelectedButtonProps{
+interface FilterButtonProps{
     selected: number[];
     setFilter: (selected: number[]) => void;
 }
@@ -28,16 +28,13 @@ async function getRecipes(ingredients: number[]) {
     }  
 }
 
-export default function SearchRecipesFromSelectedButton({ selected, setFilter }: SearchRecipesFromSelectedButtonProps) {
+export default function FilterButton({ selected, setFilter }: FilterButtonProps) {
     function handleClick(e: React.MouseEvent<HTMLButtonElement>) {
-        e.preventDefault();
-        getRecipes(selected).then((response) => {
-            setFilter(response);
-        });
+        
     }
     return (
         <>
-            <Button onClick={handleClick} disabled={selected.length == 0}>Filter</Button>
+            <Button onClick={handleClick} disabled={selected.length == 0}>Choose Filters</Button>
         </>
     )
 }

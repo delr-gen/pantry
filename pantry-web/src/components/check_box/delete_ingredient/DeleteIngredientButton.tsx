@@ -11,7 +11,7 @@ export default function DeleteIngredientButton( {selected, setSelected, setIngre
     async function deleteIngredients() {
         try {
             const response = await fetch(`${import.meta.env.VITE_API_URL}/api/deleteingredients`, {
-                method: "POST",
+                method: "DELETE",
                 headers: {
                     'Content-Type': 'application/json'
                 },

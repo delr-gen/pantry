@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -136,7 +137,7 @@ public class PantryIngredientController {
         return pantryIngredients;
     }
 
-    @PostMapping("/deleteingredients")
+    @DeleteMapping("/deleteingredients")
     public int[] deletePantryIngredients(@RequestBody List<Integer> pantryIngedientIds) {
         String deleteString = "DELETE FROM Pantry_Ingredients WHERE pantry_ingredient_id = ?";
 
@@ -169,11 +170,8 @@ public class PantryIngredientController {
     @GetMapping("/ingredientids")
     public List<Integer> getIngredientIdsFromPantry(@RequestParam("pantryIngredientIds") List<Integer> pantryIngedientIds) {
         String query = """
-                SELECT ingredient_id 
-                FROM Ingredients 
-                LEFT JOIN 
-                Pantry_Ingredients 
-                USING (ingredient_id) 
+                SELECT DISTINCT ingredient_id 
+                FROM Pantry_Ingredients  
                 WHERE pantry_ingredient_id IN (:pantryIngedientIds);
         """;
 
@@ -182,5 +180,11 @@ public class PantryIngredientController {
 
         List<Integer> ingredients = namedJdbcTemplate.queryForList(query, parameters, Integer.class);
         return ingredients;
+    }
+
+    @DeleteMapping("/deleteexpiredingredients")
+    public int deleteExpiredIngredients() {
+        String deleteString = "DELETE FROM Pantry_Ingredients WHERE expiration_date < NOW()";
+        return jdbcTemplate.update(deleteString);
     }
 }

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import LeftOffsetButton from "./LeftOffsetButton";
 import RightOffsetButton from "./RightOffsetButton";
 import RecipeModal from "../view_recipe/RecipeModal";
-import SearchRecipesFromSelectedButton from "../check_box/search_recipes/SearchRecipesFromSelectedButton";
+import Filter from "../check_box/filter/Filter";
 
 interface PantryRecipeListProps {
     ingredientListIsUpdated: boolean;
@@ -134,7 +134,7 @@ export default function PantryRecipeList( {ingredientListIsUpdated, setIngredien
                 setPage(1);
             }
             else {
-                setIngredientListIsUpdated(false);
+                handlePantryRecipeChange();
             }
         }
         , 500);
@@ -149,7 +149,7 @@ export default function PantryRecipeList( {ingredientListIsUpdated, setIngredien
                 <input
                     name="recipequery"
                     type="text"
-                    onChange={(event: React.ChangeEvent<HTMLInputElement>) => setRecipeQuery(event.target.value)}
+                    onChange={(event: React.ChangeEvent  <HTMLInputElement>) => setRecipeQuery(event.target.value)}
                     placeholder="Search Recipe Names"
                     onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
                         if (event.key === 'Enter') {
@@ -159,10 +159,11 @@ export default function PantryRecipeList( {ingredientListIsUpdated, setIngredien
                 >
                 </input>
             </form>
-            <SearchRecipesFromSelectedButton
+            <Filter
                 selected = {selected}
-                setFilter= {setFilter}>
-            </SearchRecipesFromSelectedButton>
+                setFilter= {setFilter}
+                filter = {filter}>
+            </Filter>
             <br></br>
             <LeftOffsetButton
                 currOffset = {offset}
