@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { Modal, Button } from "react-bootstrap";
 
 interface RecipeModalProps {
-    id: number
+    id: number | null
     show: boolean
-    setShow: (boolean) => void
+    setShow: (isShown: boolean) => void
 };
 
 interface RecipeIngredient {
@@ -24,6 +24,13 @@ interface PantryIngredient {
     unit: string
     expirationDate: Date
     dateBought: Date
+    name: string
+}
+
+interface Ingredient {
+    ingredientId: number
+    quantity: number
+    unit: string
     name: string
 }
 
@@ -129,14 +136,14 @@ export default function RecipeModal( {id, show, setShow} : RecipeModalProps) {
                 {missingIngredients.length > 0 && 
                 <div className="missing-ingredients">
                     Warning! Missing {missingIngredients.length} Ingredients:
-                    <ul>{missingIngredients.map(ingredient => <li key={ingredient.ingredientId}>
+                    <ul>{missingIngredients.map((ingredient: Ingredient) => <li key={ingredient.ingredientId}>
                         {ingredient.quantity > 0 && ingredient.quantity} {ingredient.unit} {ingredient.name}</li>)}
                     </ul>
                 </div>}
                 <div>
                     <legend>Ingredients</legend>
                     <ul>
-                    {ingredients.map(ingredient => <li key={ingredient.ingredientId}>
+                    {ingredients.map((ingredient: Ingredient) => <li key={ingredient.ingredientId}>
                         {ingredient.quantity>0? ingredient.quantity : ""} {ingredient.unit} {ingredient.name}</li>)}
                     </ul>
                 </div>

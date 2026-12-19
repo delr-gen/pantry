@@ -1,4 +1,4 @@
-package main.java.com.pantry.my_pantry.ingredient;
+package com.pantry.my_pantry.ingredient;
 
 public class Ingredient {
     private int ingredient_id;

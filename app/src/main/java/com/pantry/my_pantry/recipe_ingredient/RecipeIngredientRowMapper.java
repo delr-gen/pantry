@@ -1,4 +1,4 @@
-package main.java.com.pantry.my_pantry.recipe_ingredient;
+package com.pantry.my_pantry.recipe_ingredient;
 
 import org.springframework.jdbc.core.RowMapper;
 import java.sql.ResultSet;

@@ -1,6 +1,6 @@
-package main.java.com.pantry.my_pantry.recipe_ingredient;
+package com.pantry.my_pantry.recipe_ingredient;
 
-import main.java.com.pantry.my_pantry.ingredient.Ingredient;
+import com.pantry.my_pantry.ingredient.Ingredient;
 
 public class RecipeIngredient extends Ingredient{
     private int recipe_id;

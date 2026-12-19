@@ -1,4 +1,4 @@
-package main.java.com.pantry.my_pantry.pantry_recipes;
+package com.pantry.my_pantry.pantry_recipes;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;

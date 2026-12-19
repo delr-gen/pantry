@@ -1,4 +1,4 @@
-package main.java.com.pantry.my_pantry.recipe;
+package com.pantry.my_pantry.recipe;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.core.JsonProcessingException;

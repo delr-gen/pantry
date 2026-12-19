@@ -10,6 +10,15 @@ interface pantryIngredientListProps {
     setSelected: (newSelected: number[]) => void
 }
 
+interface Ingredient {
+    pantryIngredientId: number;
+    quantity: number;
+    unit: string;
+    name: string;
+    date_bought: string;
+    expiration_date: string;
+}
+
 async function getPantryIngredients(query: string) {
     try {
         const url = new URL(`${import.meta.env.VITE_API_URL}/api/searchpantry`);
@@ -86,7 +95,7 @@ export default function pantryIngredientList( {ingredientListIsUpdated, setIngre
             >
             </input>
         <ol>
-            {pantryIngredients.map(ingredient => 
+            {pantryIngredients.map((ingredient: Ingredient) => 
                 (
                     <li key={ingredient.pantryIngredientId}>
                         <div className="ingredient-item">

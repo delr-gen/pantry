@@ -1,9 +1,7 @@
-package main.java.com.pantry.my_pantry.pantry_ingredient;
+package com.pantry.my_pantry.pantry_ingredient;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.time.LocalDate;
-import java.time.ZoneId;
 
 import org.springframework.jdbc.core.RowMapper;
 

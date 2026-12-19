@@ -1,4 +1,4 @@
-package main.java.com.pantry.my_pantry.recipe_ingredient;
+package com.pantry.my_pantry.recipe_ingredient;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -7,9 +7,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
-
-import main.java.com.pantry.my_pantry.pantry_ingredient.PantryIngredient;
-import main.java.com.pantry.my_pantry.recipe_ingredient.RecipeIngredientRowMapper;
 
 @RestController
 @RequestMapping(value="/api")

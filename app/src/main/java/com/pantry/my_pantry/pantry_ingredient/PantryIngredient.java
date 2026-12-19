@@ -1,10 +1,10 @@
-package main.java.com.pantry.my_pantry.pantry_ingredient;
+package com.pantry.my_pantry.pantry_ingredient;
 
 import java.time.LocalDate;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 
-import main.java.com.pantry.my_pantry.ingredient.Ingredient;
+import com.pantry.my_pantry.ingredient.Ingredient;
 
 public class PantryIngredient extends Ingredient{
     private int pantry_ingredient_id;

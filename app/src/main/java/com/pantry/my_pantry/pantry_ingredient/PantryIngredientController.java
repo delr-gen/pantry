@@ -1,11 +1,9 @@
-package main.java.com.pantry.my_pantry.pantry_ingredient;
+package com.pantry.my_pantry.pantry_ingredient;
 
-import java.sql.PreparedStatement;
 import java.util.List;
 import java.util.ArrayList;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Local;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -18,8 +16,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
-import main.java.com.pantry.my_pantry.recipe.Recipe;
 
 
 @RestController

@@ -6,7 +6,7 @@ import { useState } from 'react';
 
 function App() {
   const [ingredientListIsUpdated, setIngredientListIsUpdated] = useState(false);
-  const [selected, setSelected] = useState([]);
+  const [selected, setSelected] = useState<number[]>([]);
   
   return (
     <div className="container">

@@ -1,9 +1,9 @@
-package main.java.com.pantry.my_pantry.pantry_recipes;
+package com.pantry.my_pantry.pantry_recipes;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import main.java.com.pantry.my_pantry.recipe.Recipe;
+import com.pantry.my_pantry.recipe.Recipe;
 
 public class PantryRecipe extends Recipe{
     private String[] missing_ingredients;

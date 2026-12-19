@@ -12,6 +12,13 @@ interface PantryRecipeListProps {
     setIngredientListIsUpdated: (isUpdated: boolean) => void;
 }
 
+interface Recipe {
+    id: number;
+    name: string;
+    missingIngredients: string[];
+    filteredIngredients: string[];
+}
+
 async function getPantryRecipes(offset: number, limit: number, query: string, selected: number[]) {
     let response = null;
     try {
@@ -65,17 +72,17 @@ async function getRecipeLength(query: string, selected: number[]) {
     }    
 }
 
-
-export default function PantryRecipeList( {ingredientListIsUpdated, setIngredientListIsUpdated, selected}: PantryRecipeListProps) {
-    const [listRecipes, setListRecipes] = useState("");
+export default function PantryRecipeList( {ingredientListIsUpdated, setIngredientListIsUpdated, setSelected, selected}: PantryRecipeListProps) {
+    const [listRecipes, setListRecipes] = useState<React.ReactNode[]>([]);
+    //const [listRecipes, setListRecipes] = useState("");
     const [show, setShow] = useState(false);
-    const [id, setId] = useState(null);
+    const [id, setId] = useState<number | null>(null);
     const [offset, setOffset] = useState(0);
     const [limit, setLimit] = useState(10);
     const [page, setPage] = useState(1);
     const [recipeLength, setRecipeLength] = useState(0);
     const [recipeQuery, setRecipeQuery] = useState("");
-    const [filter, setFilter] = useState([]);
+    const [filter, setFilter] = useState<number[]>([]);
 
     function handleClick(e: React.MouseEvent<HTMLAnchorElement>, id: number) {
         e.preventDefault(); 
@@ -83,8 +90,8 @@ export default function PantryRecipeList( {ingredientListIsUpdated, setIngredien
         setId(id);
     }
 
-    function handleRecipeListChange(data) {
-        setListRecipes(data.map(recipe => 
+    function handleRecipeListChange(data: Recipe[]) {
+        setListRecipes(data.map((recipe: Recipe) => 
             <li key={recipe.id}>
                 <a href="#" onClick={(e) => {handleClick(e, recipe.id)}}>
                     {recipe.name}
@@ -109,7 +116,7 @@ export default function PantryRecipeList( {ingredientListIsUpdated, setIngredien
 
     function handlePantryRecipeChange() {
         getPantryRecipes(offset, limit, recipeQuery, filter).then(
-            (data) => {
+            (data: Recipe[]) => {
                 handleRecipeListChange(data);      
             });
         getRecipeLength(recipeQuery, filter).then(
