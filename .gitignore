@@ -27,3 +27,4 @@ runs
 .hintrc
 dataset
 env
+app/target

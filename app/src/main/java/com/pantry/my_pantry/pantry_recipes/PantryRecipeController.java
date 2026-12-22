@@ -104,10 +104,11 @@ public class PantryRecipeController {
         if (filtered_ingredients == null || filtered_ingredients.isEmpty()) {
             queryBuilder.append("""
                 LEFT JOIN (
-                    SELECT recipe_id, JSON_ARRAYAGG(name) AS filtered_ingredients 
-                    FROM Ingredients_In_Recipe 
-                    LEFT JOIN Ingredients 
-                    USING(ingredient_id) 
+                    SELECT recipe_id, JSON_ARRAYAGG(name) AS filtered_ingredients
+                    FROM Ingredients_In_Recipe
+                    LEFT JOIN Ingredients
+                    USING(ingredient_id)
+                    WHERE ingredient_id IN (SELECT ingredient_id FROM Pantry_Ingredients)
                     GROUP BY recipe_id
                 ) AS filter 
             """);
