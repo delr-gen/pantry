@@ -1,7 +1,7 @@
 import AddIngredientModal from "../add_ingredient/AddIngredientModal";
 import PantryIngredientList from "../pantry_ingredient_list/PantryIngredientList";
-import DeleteIngredientButton from "../../check_box/delete_ingredient/DeleteIngredientButton";
-import DeleteExpiredIngredientsButton from "../../check_box/delete_ingredient/DeleteExpiredIngredientsButton";
+import DeleteIngredientButton from "../delete_ingredient/DeleteIngredientButton";
+import DeleteExpiredIngredientsButton from "../delete_ingredient/DeleteExpiredIngredientsButton";
 
 interface PantryIngredientContainerProps {
     ingredientListIsUpdated: boolean,

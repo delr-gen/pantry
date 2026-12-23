@@ -59,41 +59,10 @@ public class PantryRecipeController {
         @RequestParam(value="filtered_ingredients", required=false) List<Integer> filtered_ingredients) {
         /*
             Get list of recipes and missing ingredients, ordered by number of ingredients in pantry/ filter and number of missing ingredients ASC
-         */
-        name = "%" + name + "%";
-        /*
-        String query = """
-            SELECT recipe_id, name, missing_ingredients, filtered_ingredients 
-            FROM (
-                SELECT name, recipe_id
-                FROM Recipes) AS names
-            %s JOIN (
-                SELECT recipe_id, JSON_ARRAYAGG(name) AS filtered_ingredients 
-                FROM Ingredients_In_Recipe 
-                LEFT JOIN Ingredients 
-                USING(ingredient_id) 
-                WHERE ingredient_id IN (:filtered_ingredients)
-                GROUP BY recipe_id
-            ) AS filter 
-            USING (recipe_id)
-            LEFT JOIN (
-                SELECT recipe_id, JSON_ARRAYAGG(name) AS missing_ingredients 
-                FROM Ingredients_In_Recipe AS p, Ingredients AS i 
-                WHERE p.ingredient_id = i.ingredient_id AND p.ingredient_id NOT IN (
-                    SELECT ingredient_id 
-                    FROM Pantry_Ingredients AS c 
-                ) GROUP BY recipe_id 
-                ORDER BY COUNT(recipe_id)
-            ) AS missing 
-            USING (recipe_id)
-            WHERE name LIKE :name
-            GROUP BY recipe_id 
-            ORDER BY JSON_LENGTH(filtered_ingredients) DESC, JSON_LENGTH(missing_ingredients) ASC
-            LIMIT :limit
-            OFFSET :offset;
-        """;
         */
-       String query = """
+        name = "%" + name + "%";
+    
+        String query = """
             SELECT recipe_id, name, missing_ingredients, filtered_ingredients 
             FROM (
                 SELECT name, recipe_id
@@ -138,22 +107,19 @@ public class PantryRecipeController {
                 ORDER BY COUNT(recipe_id)
             ) AS missing 
             USING (recipe_id)
-            WHERE name LIKE :name
+        """);
+        if (name != "%%") {
+            queryBuilder.append("""
+                WHERE name LIKE :name
+            """);
+        }
+        queryBuilder.append(
+        """
             GROUP BY recipe_id 
             ORDER BY JSON_LENGTH(filtered_ingredients) DESC, JSON_LENGTH(missing_ingredients) ASC
             LIMIT :limit
             OFFSET :offset;
         """);
-    
-        /*
-        if (filtered_ingredients == null || filtered_ingredients.isEmpty()) {
-            filtered_ingredients = jdbcTemplate.queryForList("SELECT ingredient_id FROM Pantry_Ingredients", Integer.class);
-            query = String.format(query, "LEFT");
-        }
-        else {
-            query = String.format(query, "RIGHT");
-        }
-        */
 
         MapSqlParameterSource parameters = new MapSqlParameterSource();
         parameters.addValue("name", name);
@@ -162,7 +128,6 @@ public class PantryRecipeController {
         if (filtered_ingredients != null && !filtered_ingredients.isEmpty()) {
             parameters.addValue("filtered_ingredients", filtered_ingredients);
         }
-
 
         PantryRecipeRowMapper pantryRecipeRowMapper = new PantryRecipeRowMapper();
         List<PantryRecipe> pantryRecipes = namedJdbcTemplate.query(queryBuilder.toString(), parameters, pantryRecipeRowMapper);

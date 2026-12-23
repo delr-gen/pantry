@@ -1,72 +1,22 @@
-import SearchBar from "./SearchBar";
-import { useEffect, useState } from 'react';
-
-interface Recipe{
-    id: number,
-    name: string,
-    mins: number,
-    servingSize: number,
-    steps: string[]
+interface SearchRecipeProps {
+    setRecipeQuery (query: string): void;
 };
 
-function label(recipe: Recipe) {
-    return `${recipe.name}`;
-}
-
-async function search(query: string) {
-    //alert(`You searched for '${query}'`);
-    if (typeof query === "string"){
-        try {
-            const response = await fetch(`${import.meta.env.VITE_API_URL}/api/recipesearch/${query}`, {
-                method: "GET"
-            });
-            
-            if (!response.ok) {
-                throw new Error(`Response status: ${response.status}`);
-            }
-            else {
-                const data = await response.json();
-                console.log(data);
-                return data;
-            }
-        }
-        catch (error: unknown) {
-            if (error instanceof Error){
-                console.error(error.message);
-            }
-        }
-    }
-    
-
-}
-
-
-export default function SearchRecipe() {
-    const [searchQuery, setSearchQuery] = useState([]);
-    const [options, setOptions] = useState([]);
-    
-    function handleInputChange(text:string) {
-        setSearchQuery([text]);
-    }
-
-    useEffect(() => {
-        if (searchQuery.length != 0) {
-            search(searchQuery[0]).then((response) => {
-                setOptions(response)
-            })
-        }
-    }, 
-    [searchQuery]);
-
+export default function SearchRecipe( {setRecipeQuery}: SearchRecipeProps) {
     return (
-        <div>
-            <SearchBar 
-                setQuery={setSearchQuery}
-                handleInputChange={handleInputChange}
-                options={options}
-                label={label}
+        <form>
+            <input
+                name="recipequery"
+                type="text"
+                onChange={(event: React.ChangeEvent  <HTMLInputElement>) => setRecipeQuery(event.target.value)}
+                placeholder="Search Recipe Names"
+                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
+                    if (event.key === 'Enter') {
+                        event.preventDefault();
+                    }
+                }} 
             >
-            </SearchBar>
-        </div>
+            </input>
+        </form>
     )
 }

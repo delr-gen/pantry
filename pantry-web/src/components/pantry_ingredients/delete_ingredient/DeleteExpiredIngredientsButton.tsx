@@ -36,7 +36,7 @@ export default function DeleteExpiredIngredientsButton({setIngredientListIsUpdat
                 setIngredientListIsUpdated(false);
             }
             else {
-                alert("An error has occured");
+                alert("No expired ingredients to delete");
             }
         })
     }

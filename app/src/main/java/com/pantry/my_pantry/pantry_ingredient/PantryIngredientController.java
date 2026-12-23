@@ -147,7 +147,7 @@ public class PantryIngredientController {
 
     @GetMapping("/searchpantry")
     public List<PantryIngredient> searchPantryIngredients(@RequestParam("name") String name) {
-        name = "%" + name + "%";
+        name = name + "%";
         String query = """
                 SELECT *
                 FROM Pantry_Ingredients

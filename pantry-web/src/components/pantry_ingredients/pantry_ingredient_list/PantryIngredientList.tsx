@@ -1,6 +1,8 @@
 import "./PantryIngredientList.css"
 import { useEffect, useRef, useState } from "react";
 import IngredientCheckBox from "../../check_box/IngredientCheckBox";
+import SearchPantry from "../../search_bar/SearchPantry";
+import DeselectAllButton from "../../check_box/DeselectAllButton";
 
 
 interface pantryIngredientListProps {
@@ -45,19 +47,19 @@ async function getPantryIngredients(query: string) {
 
 export default function pantryIngredientList( {ingredientListIsUpdated, setIngredientListIsUpdated, selected, setSelected}: pantryIngredientListProps) {
     const [pantryIngredients, setPantryIngredients] = useState([]);
-    const [ingredientQuery, setIngredientQuery] = useState("");
+    const [pantryQuery, setPantryQuery] = useState("");
     const didMount = useRef(false);
 
     useEffect(() => {
         if (!ingredientListIsUpdated) {
-            if (ingredientQuery === "") {
-                getPantryIngredients(ingredientQuery).then((response) => {
+            if (pantryQuery === "") {
+                getPantryIngredients(pantryQuery).then((response) => {
                     setPantryIngredients(response)
                     setIngredientListIsUpdated(true);
                 })  
             }
             else {
-                setIngredientQuery("");
+                setPantryQuery("");
             }
            setIngredientListIsUpdated(true);
         }
@@ -66,7 +68,7 @@ export default function pantryIngredientList( {ingredientListIsUpdated, setIngre
     useEffect(() => {
             if (didMount.current) {
                 const timeOutId = setTimeout(() => {
-                    getPantryIngredients(ingredientQuery).then((response) => {
+                    getPantryIngredients(pantryQuery).then((response) => {
                             setPantryIngredients(response)
                         })    
                     }, 
@@ -78,22 +80,18 @@ export default function pantryIngredientList( {ingredientListIsUpdated, setIngre
                 didMount.current = true;
             }
         }
-    , [ingredientQuery]);
+    , [pantryQuery]);
 
     const today = new Date().toISOString().split('T')[0];
     return (
     <div>
-        <input 
-                onChange={(event: React.ChangeEvent<HTMLInputElement>) => setIngredientQuery(event.target.value)}
-                placeholder="Search Your Pantry"
-                onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
-                    if (event.key === 'Enter') {
-                        event.preventDefault();
-                    }
-                }} 
-                value={ingredientQuery}
-            >
-            </input>
+        <SearchPantry
+            setPantryQuery={setPantryQuery}
+        ></SearchPantry>
+        <DeselectAllButton
+            setSelected={setSelected}
+            selected={selected}
+        ></DeselectAllButton>
         <ol>
             {pantryIngredients.map((ingredient: Ingredient) => 
                 (

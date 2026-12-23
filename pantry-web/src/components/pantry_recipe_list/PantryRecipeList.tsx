@@ -4,6 +4,7 @@ import LeftOffsetButton from "./LeftOffsetButton";
 import RightOffsetButton from "./RightOffsetButton";
 import RecipeModal from "../view_recipe/RecipeModal";
 import Filter from "../check_box/filter/Filter";
+import SearchRecipe from "../search_bar/SearchRecipe";
 
 interface PantryRecipeListProps {
     ingredientListIsUpdated: boolean;
@@ -74,7 +75,6 @@ async function getRecipeLength(query: string, selected: number[]) {
 
 export default function PantryRecipeList( {ingredientListIsUpdated, setIngredientListIsUpdated, setSelected, selected}: PantryRecipeListProps) {
     const [listRecipes, setListRecipes] = useState<React.ReactNode[]>([]);
-    //const [listRecipes, setListRecipes] = useState("");
     const [show, setShow] = useState(false);
     const [id, setId] = useState<number | null>(null);
     const [offset, setOffset] = useState(0);
@@ -152,20 +152,9 @@ export default function PantryRecipeList( {ingredientListIsUpdated, setIngredien
     return (
         <div>
             <legend>Recipes</legend>
-            <form>
-                <input
-                    name="recipequery"
-                    type="text"
-                    onChange={(event: React.ChangeEvent  <HTMLInputElement>) => setRecipeQuery(event.target.value)}
-                    placeholder="Search Recipe Names"
-                    onKeyDown={(event: React.KeyboardEvent<HTMLInputElement>) => {
-                        if (event.key === 'Enter') {
-                            event.preventDefault();
-                        }
-                    }} 
-                >
-                </input>
-            </form>
+            <SearchRecipe 
+                setRecipeQuery={setRecipeQuery}>
+            </SearchRecipe>
             <Filter
                 selected = {selected}
                 setFilter= {setFilter}

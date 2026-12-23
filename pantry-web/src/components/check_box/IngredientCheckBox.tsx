@@ -15,7 +15,7 @@ export default function IngredientCheckBox( {pantryIngredientId, selected, setSe
             }
         }
     };
-  
+
     return (
         <input 
             type="checkbox" 

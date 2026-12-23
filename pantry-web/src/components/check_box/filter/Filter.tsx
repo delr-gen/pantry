@@ -1,5 +1,6 @@
 import FilterButton from "./FilterButton";
 import AddSelectedToFilterButton from "./AddSelectedToFilterButton";
+import ClearFilterButton from "./ClearFilterButton";
 
 interface FilterProps{
     selected: number[];
@@ -10,15 +11,20 @@ interface FilterProps{
 export default function Filter({ selected, setFilter, filter }: FilterProps) {
     return (
         <>
+            Filtering {filter.length} ingredients
+            <br/>
             <FilterButton
                 selected = {selected}
                 setFilter= {setFilter}>
             </FilterButton>
             <AddSelectedToFilterButton
                 setFilter = {setFilter}
-                selected = {selected}
-                filter = {filter}>   
+                selected = {selected}>   
             </AddSelectedToFilterButton>
+            <ClearFilterButton
+                setFilter = {setFilter}
+                filter = {filter}>
+            </ClearFilterButton>
         </>
     )
 }
