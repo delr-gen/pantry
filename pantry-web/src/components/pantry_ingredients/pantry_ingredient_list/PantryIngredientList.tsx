@@ -1,8 +1,9 @@
 import "./PantryIngredientList.css"
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import IngredientCheckBox from "../../check_box/IngredientCheckBox";
-import SearchPantry from "../../search_bar/SearchPantry";
+import SearchPantry from "../../search/SearchPantry";
 import DeselectAllButton from "../../check_box/DeselectAllButton";
+import type { PantryIngredient } from "../../../interfaces/PantryIngredient";
 
 
 interface pantryIngredientListProps {
@@ -12,88 +13,24 @@ interface pantryIngredientListProps {
     setSelected: (newSelected: number[]) => void
 }
 
-interface Ingredient {
-    pantryIngredientId: number;
-    quantity: number;
-    unit: string;
-    name: string;
-    date_bought: string;
-    expiration_date: string;
-}
-
-async function getPantryIngredients(query: string) {
-    try {
-        const url = new URL(`${import.meta.env.VITE_API_URL}/api/searchpantry`);
-        const params = {"name": query};
-        url.search = new URLSearchParams(params).toString();
-        const response = await fetch(url, {
-            method: "GET"
-        });
-        
-        if (!response.ok) {
-            throw new Error(`Response status: ${response.status}`);
-        }
-        else {
-            return response.json();
-        }
-    }
-    catch (error: unknown) {
-        if (error instanceof Error){
-            console.error(error.message);
-        }
-    }  
-}
-
 
 export default function pantryIngredientList( {ingredientListIsUpdated, setIngredientListIsUpdated, selected, setSelected}: pantryIngredientListProps) {
-    const [pantryIngredients, setPantryIngredients] = useState([]);
-    const [pantryQuery, setPantryQuery] = useState("");
-    const didMount = useRef(false);
-
-    useEffect(() => {
-        if (!ingredientListIsUpdated) {
-            if (pantryQuery === "") {
-                getPantryIngredients(pantryQuery).then((response) => {
-                    setPantryIngredients(response)
-                    setIngredientListIsUpdated(true);
-                })  
-            }
-            else {
-                setPantryQuery("");
-            }
-           setIngredientListIsUpdated(true);
-        }
-    }, [ingredientListIsUpdated])
-
-    useEffect(() => {
-            if (didMount.current) {
-                const timeOutId = setTimeout(() => {
-                    getPantryIngredients(pantryQuery).then((response) => {
-                            setPantryIngredients(response)
-                        })    
-                    }, 
-                500);
-                return () => clearTimeout(timeOutId);
-    
-            }
-            else {
-                didMount.current = true;
-            }
-        }
-    , [pantryQuery]);
-
+    const [pantryIngredients, setPantryIngredients] = useState<PantryIngredient[]>([]);
     const today = new Date().toISOString().split('T')[0];
+
     return (
     <div>
         <SearchPantry
-            setPantryQuery={setPantryQuery}
+            ingredientListIsUpdated={ingredientListIsUpdated}
+            setIngredientListIsUpdated={setIngredientListIsUpdated}
+            setPantryIngredients={setPantryIngredients}
         ></SearchPantry>
         <DeselectAllButton
             setSelected={setSelected}
             selected={selected}
         ></DeselectAllButton>
         <ol>
-            {pantryIngredients.map((ingredient: Ingredient) => 
+            {pantryIngredients.map((ingredient: PantryIngredient) => 
                 (
                     <li key={ingredient.pantryIngredientId}>
                         <div className="ingredient-item">

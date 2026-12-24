@@ -1,10 +1,12 @@
 import "./PantryRecipeList.css";
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import LeftOffsetButton from "./LeftOffsetButton";
 import RightOffsetButton from "./RightOffsetButton";
 import RecipeModal from "../view_recipe/RecipeModal";
 import Filter from "../check_box/filter/Filter";
-import SearchRecipe from "../search_bar/SearchRecipe";
+import SearchRecipe from "../search/SearchRecipe";
+import type { Recipe } from "../../interfaces/Recipe";
+
 
 interface PantryRecipeListProps {
     ingredientListIsUpdated: boolean;
@@ -13,75 +15,14 @@ interface PantryRecipeListProps {
     setIngredientListIsUpdated: (isUpdated: boolean) => void;
 }
 
-interface Recipe {
-    id: number;
-    name: string;
-    missingIngredients: string[];
-    filteredIngredients: string[];
-}
-
-async function getPantryRecipes(offset: number, limit: number, query: string, selected: number[]) {
-    let response = null;
-    try {
-        const params = {
-            offset: offset.toString(),
-            limit: limit.toString(),
-            name: query,
-            filtered_ingredients: selected.toString()
-        };
-        const paramString = new URLSearchParams(params).toString();
-
-        response = await fetch(`${import.meta.env.VITE_API_URL}/api/pantryrecipes?${paramString}`, {
-            method: "GET"
-        });
-
-        if (!response.ok) {
-            throw new Error(`Response status: ${response.status}`);
-        }
-        else {
-            return response.json();
-        }
-    }
-    catch (error: unknown) {
-        if (error instanceof Error){
-            console.error(error.message);
-        }
-    }    
-}
-
-
-async function getRecipeLength(query: string, selected: number[]) {
-    try {
-        const url = new URL(`${import.meta.env.VITE_API_URL}/api/recipelength`);
-        const params = {"name": query, "ingredients": selected.toString()};
-        url.search = new URLSearchParams(params).toString();
-        const response = await fetch(url, {
-            method: "GET"
-        });
-        
-        if (!response.ok) {
-            throw new Error(`Response status: ${response.status}`);
-        }
-        else {
-            return response.json();
-        }
-    }
-    catch (error: unknown) {
-        if (error instanceof Error){
-            console.error(error.message);
-        }
-    }    
-}
-
-export default function PantryRecipeList( {ingredientListIsUpdated, setIngredientListIsUpdated, setSelected, selected}: PantryRecipeListProps) {
-    const [listRecipes, setListRecipes] = useState<React.ReactNode[]>([]);
-    const [show, setShow] = useState(false);
+export default function PantryRecipeList( {ingredientListIsUpdated, selected}: PantryRecipeListProps) {
+    const [listRecipes, setListRecipes] = useState<Recipe[]>([]);
     const [id, setId] = useState<number | null>(null);
+    const [show, setShow] = useState(false);
     const [offset, setOffset] = useState(0);
     const [limit, setLimit] = useState(10);
     const [page, setPage] = useState(1);
     const [recipeLength, setRecipeLength] = useState(0);
-    const [recipeQuery, setRecipeQuery] = useState("");
     const [filter, setFilter] = useState<number[]>([]);
 
     function handleClick(e: React.MouseEvent<HTMLAnchorElement>, id: number) {
@@ -90,70 +31,20 @@ export default function PantryRecipeList( {ingredientListIsUpdated, setIngredien
         setId(id);
     }
 
-    function handleRecipeListChange(data: Recipe[]) {
-        setListRecipes(data.map((recipe: Recipe) => 
-            <li key={recipe.id}>
-                <a href="#" onClick={(e) => {handleClick(e, recipe.id)}}>
-                    {recipe.name}
-                </a>
-                {
-                    recipe.missingIngredients.length > 0 && 
-                    <div className="missing-ingredient">
-                        Missing {recipe.missingIngredients.length} Ingredients: {recipe.missingIngredients.join(", ")}
-                    </div>
-                }
-                {
-                    filter.length == 0 && recipe.filteredIngredients.length > 0 && 
-                    <div>In Your Pantry: {recipe.filteredIngredients.join(", ")}</div>
-                }
-                {
-                    filter.length > 0 &&
-                    <div>Includes: {recipe.filteredIngredients.join(", ")}</div>
-                }
-            </li>
-        ))
-    }
-
-    function handlePantryRecipeChange() {
-        getPantryRecipes(offset, limit, recipeQuery, filter).then(
-            (data: Recipe[]) => {
-                handleRecipeListChange(data);      
-            });
-        getRecipeLength(recipeQuery, filter).then(
-            (data) => {
-                setRecipeLength(data);
-            }
-        )
-    }
-
-    useEffect(() => {
-            handlePantryRecipeChange();
-    }, [offset, ingredientListIsUpdated])
-
-    useEffect(() => {
-            getRecipeLength(recipeQuery, filter).then(response => setRecipeLength(response));
-    })
-
-    useEffect(() => {
-        const timeOutId = setTimeout(() => {
-            if (offset != 0) {
-                setOffset(0);
-                setPage(1);
-            }
-            else {
-                handlePantryRecipeChange();
-            }
-        }
-        , 500);
-        return () => clearTimeout(timeOutId);
-    }, [recipeQuery, filter])
-
 
     return (
         <div>
             <legend>Recipes</legend>
             <SearchRecipe 
-                setRecipeQuery={setRecipeQuery}>
+                offset={offset}
+                limit={limit}
+                filter={filter}
+                ingredientListIsUpdated={ingredientListIsUpdated}
+                setOffset={setOffset}
+                setPage={setPage}
+                setRecipeLength={setRecipeLength}
+                setListRecipes={setListRecipes}
+            >
             </SearchRecipe>
             <Filter
                 selected = {selected}
@@ -177,7 +68,27 @@ export default function PantryRecipeList( {ingredientListIsUpdated, setIngredien
                 maxLen = {recipeLength}
             ></RightOffsetButton>
             <ol className = "pantry-recipe-list">
-                {listRecipes}
+                {listRecipes.map((recipe: Recipe) => 
+                    <li key={recipe.id}>
+                        <a href="#" onClick={(e) => {handleClick(e, recipe.id)}}>
+                            {recipe.name}
+                        </a>
+                        {
+                            recipe.missingIngredients.length > 0 && 
+                            <div className="missing-ingredient">
+                                Missing {recipe.missingIngredients.length} Ingredients: {recipe.missingIngredients.join(", ")}
+                            </div>
+                        }
+                        {
+                            filter.length == 0 && recipe.filteredIngredients.length > 0 && 
+                            <div>In Your Pantry: {recipe.filteredIngredients.join(", ")}</div>
+                        }
+                        {
+                            filter.length > 0 &&
+                            <div>Includes: {recipe.filteredIngredients.join(", ")}</div>
+                        }
+                    </li>
+                )}
             </ol>
             {show && <RecipeModal
                 id={id}
