@@ -82,6 +82,7 @@ export default function SearchRecipe( {offset, limit, filter, ingredientListIsUp
             }
         }
         , 500);
+        console.log(filter)
         return () => clearTimeout(timeOutId);
     }, [recipeQuery, filter])
 

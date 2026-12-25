@@ -6,6 +6,8 @@ import RecipeModal from "../view_recipe/RecipeModal";
 import Filter from "../check_box/filter/Filter";
 import SearchRecipe from "../search/SearchRecipe";
 import type { Recipe } from "../../interfaces/Recipe";
+import SearchIngredient from "../search/SearchIngredient";
+import type { SingleValue } from "react-select";
 
 
 interface PantryRecipeListProps {
@@ -13,6 +15,11 @@ interface PantryRecipeListProps {
     selected: number[];
     setSelected: (selected: number[]) => void;
     setIngredientListIsUpdated: (isUpdated: boolean) => void;
+}
+
+interface IngredientOption {
+    value: string,
+    label: string
 }
 
 export default function PantryRecipeList( {ingredientListIsUpdated, selected}: PantryRecipeListProps) {
@@ -31,7 +38,6 @@ export default function PantryRecipeList( {ingredientListIsUpdated, selected}: P
         setId(id);
     }
 
-
     return (
         <div>
             <legend>Recipes</legend>
@@ -46,6 +52,13 @@ export default function PantryRecipeList( {ingredientListIsUpdated, selected}: P
                 setListRecipes={setListRecipes}
             >
             </SearchRecipe>
+            <SearchIngredient
+                handleChange={(selectedIngredient: SingleValue<IngredientOption>) => {
+                if (selectedIngredient) {
+                    setFilter([...filter, Number(selectedIngredient.value)])
+                }
+            }}>
+            </SearchIngredient>
             <Filter
                 selected = {selected}
                 setFilter= {setFilter}

@@ -19,7 +19,8 @@ export default function Filter({ selected, setFilter, filter }: FilterProps) {
             </FilterButton>
             <AddSelectedToFilterButton
                 setFilter = {setFilter}
-                selected = {selected}>   
+                selected = {selected}
+                filter = {filter}>   
             </AddSelectedToFilterButton>
             <ClearFilterButton
                 setFilter = {setFilter}

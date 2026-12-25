@@ -2,6 +2,7 @@ import { Button } from "react-bootstrap";
 
 interface AddSelectedToFilterButtonProps {
     setFilter: (filter: number[]) => void;
+    filter: number[];
     selected: number[];
 }
 
@@ -28,10 +29,10 @@ async function getIngredientIds(ingredients: number[]) {
     }  
 }
 
-export default function AddSelectedToFilterButton( {setFilter, selected}: AddSelectedToFilterButtonProps) {
+export default function AddSelectedToFilterButton( {setFilter, filter, selected}: AddSelectedToFilterButtonProps) {
     function handleClick() {
         getIngredientIds(selected).then((response) => {
-            setFilter(response)
+            setFilter([...filter, ...response])
         })
     }
 
