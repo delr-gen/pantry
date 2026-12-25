@@ -6,9 +6,10 @@ interface FilterProps{
     selected: number[];
     setFilter: (selected: number[]) => void;
     filter: number[];
+    setSelected: (selected: number[]) => void;
 }
 
-export default function Filter({ selected, setFilter, filter }: FilterProps) {
+export default function Filter({ selected, setFilter, filter, setSelected }: FilterProps) {
     return (
         <>
             Filtering {filter.length} ingredients
@@ -20,6 +21,7 @@ export default function Filter({ selected, setFilter, filter }: FilterProps) {
             <AddSelectedToFilterButton
                 setFilter = {setFilter}
                 selected = {selected}
+                setSelected= {setSelected}
                 filter = {filter}>   
             </AddSelectedToFilterButton>
             <ClearFilterButton

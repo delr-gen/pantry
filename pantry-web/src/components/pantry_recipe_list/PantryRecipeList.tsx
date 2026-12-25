@@ -22,7 +22,7 @@ interface IngredientOption {
     label: string
 }
 
-export default function PantryRecipeList( {ingredientListIsUpdated, selected}: PantryRecipeListProps) {
+export default function PantryRecipeList( {ingredientListIsUpdated, selected, setSelected}: PantryRecipeListProps) {
     const [listRecipes, setListRecipes] = useState<Recipe[]>([]);
     const [id, setId] = useState<number | null>(null);
     const [show, setShow] = useState(false);
@@ -54,15 +54,17 @@ export default function PantryRecipeList( {ingredientListIsUpdated, selected}: P
             </SearchRecipe>
             <SearchIngredient
                 handleChange={(selectedIngredient: SingleValue<IngredientOption>) => {
-                if (selectedIngredient) {
-                    setFilter([...new Set([Number(selectedIngredient.value), ...filter])])
+                    if (selectedIngredient) {
+                        setFilter([...new Set([Number(selectedIngredient.value), ...filter])])
+                    }
                 }
-            }}>
+            }>
             </SearchIngredient>
             <Filter
                 selected = {selected}
                 setFilter= {setFilter}
-                filter = {filter}>
+                filter = {filter}
+                setSelected= {setSelected}>
             </Filter>
             <br></br>
             <LeftOffsetButton

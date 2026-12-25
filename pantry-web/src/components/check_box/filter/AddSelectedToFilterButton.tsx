@@ -4,6 +4,7 @@ interface AddSelectedToFilterButtonProps {
     setFilter: (filter: number[]) => void;
     filter: number[];
     selected: number[];
+    setSelected: (selected: number[]) => void;
 }
 
 async function getIngredientIds(ingredients: number[]) {
@@ -29,16 +30,17 @@ async function getIngredientIds(ingredients: number[]) {
     }  
 }
 
-export default function AddSelectedToFilterButton( {setFilter, filter, selected}: AddSelectedToFilterButtonProps) {
+export default function AddSelectedToFilterButton( {setFilter, filter, selected, setSelected}: AddSelectedToFilterButtonProps) {
     function handleClick() {
         getIngredientIds(selected).then((response) => {
-            setFilter([...new Set([...response, ...filter])])
+            setFilter([...new Set([...response, ...filter])]);
+            setSelected([]);
         })
     }
 
     return (
         <Button
-            onClick={handleClick} disabled={selected.length == 0}>Filter Selected
+            onClick={handleClick} disabled={selected.length === 0}>Filter Selected
         </Button>
     )
 }
