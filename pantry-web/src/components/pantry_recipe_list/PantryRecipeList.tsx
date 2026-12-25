@@ -55,7 +55,7 @@ export default function PantryRecipeList( {ingredientListIsUpdated, selected}: P
             <SearchIngredient
                 handleChange={(selectedIngredient: SingleValue<IngredientOption>) => {
                 if (selectedIngredient) {
-                    setFilter([...filter, Number(selectedIngredient.value)])
+                    setFilter([...new Set([Number(selectedIngredient.value), ...filter])])
                 }
             }}>
             </SearchIngredient>

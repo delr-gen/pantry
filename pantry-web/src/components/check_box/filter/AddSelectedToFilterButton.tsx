@@ -32,7 +32,7 @@ async function getIngredientIds(ingredients: number[]) {
 export default function AddSelectedToFilterButton( {setFilter, filter, selected}: AddSelectedToFilterButtonProps) {
     function handleClick() {
         getIngredientIds(selected).then((response) => {
-            setFilter([...filter, ...response])
+            setFilter([...new Set([...response, ...filter])])
         })
     }
 
