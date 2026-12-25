@@ -8,6 +8,7 @@ import SearchRecipe from "../search/SearchRecipe";
 import type { Recipe } from "../../interfaces/Recipe";
 import SearchIngredient from "../search/SearchIngredient";
 import type { SingleValue } from "react-select";
+import type { FilteredIngredient } from "../../interfaces/Ingredient";
 
 
 interface PantryRecipeListProps {
@@ -15,11 +16,6 @@ interface PantryRecipeListProps {
     selected: number[];
     setSelected: (selected: number[]) => void;
     setIngredientListIsUpdated: (isUpdated: boolean) => void;
-}
-
-interface IngredientOption {
-    value: string,
-    label: string
 }
 
 export default function PantryRecipeList( {ingredientListIsUpdated, selected, setSelected}: PantryRecipeListProps) {
@@ -30,7 +26,7 @@ export default function PantryRecipeList( {ingredientListIsUpdated, selected, se
     const [limit, setLimit] = useState(10);
     const [page, setPage] = useState(1);
     const [recipeLength, setRecipeLength] = useState(0);
-    const [filter, setFilter] = useState<number[]>([]);
+    const [filter, setFilter] = useState(new Map<number, string>);
 
     function handleClick(e: React.MouseEvent<HTMLAnchorElement>, id: number) {
         e.preventDefault(); 
@@ -53,9 +49,11 @@ export default function PantryRecipeList( {ingredientListIsUpdated, selected, se
             >
             </SearchRecipe>
             <SearchIngredient
-                handleChange={(selectedIngredient: SingleValue<IngredientOption>) => {
+                handleChange={(selectedIngredient: SingleValue<FilteredIngredient>) => {
                     if (selectedIngredient) {
-                        setFilter([...new Set([Number(selectedIngredient.value), ...filter])])
+                        const newMap = new Map(filter);
+                        newMap.set(Number(selectedIngredient.value), selectedIngredient.label);
+                        setFilter(newMap);
                     }
                 }
             }>
@@ -95,11 +93,11 @@ export default function PantryRecipeList( {ingredientListIsUpdated, selected, se
                             </div>
                         }
                         {
-                            filter.length == 0 && recipe.filteredIngredients.length > 0 && 
+                            filter.size == 0 && recipe.filteredIngredients.length > 0 && 
                             <div>In Your Pantry: {recipe.filteredIngredients.join(", ")}</div>
                         }
                         {
-                            filter.length > 0 &&
+                            filter.size > 0 &&
                             <div>Includes: {recipe.filteredIngredients.join(", ")}</div>
                         }
                     </li>

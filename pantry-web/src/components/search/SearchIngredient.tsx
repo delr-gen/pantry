@@ -1,4 +1,4 @@
-import type { Ingredient } from "../../interfaces/Ingredient";
+import type { FilteredIngredient, Ingredient } from "../../interfaces/Ingredient";
 import AsyncSelect from "react-select/async";
 import type { SingleValue } from "react-select";
 
@@ -25,11 +25,6 @@ async function getIngredients(query: string) {
     }  
 }
 
-interface IngredientOption {
-    value: string,
-    label: string
-}
-
 interface SearchIngredientProps{
     handleChange: (value: SingleValue<any>) => void
 }
@@ -37,7 +32,7 @@ interface SearchIngredientProps{
 export default function SearchIngredient( {handleChange}: SearchIngredientProps) {
     const loadOptions = (
         inputValue: string,
-        callback: (options: IngredientOption[]) => void
+        callback: (options: FilteredIngredient[]) => void
         ) => {
         setTimeout(() => {
             getIngredients(inputValue).then((response) => {

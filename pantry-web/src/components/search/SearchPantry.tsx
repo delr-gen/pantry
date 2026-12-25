@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import type { PantryIngredient } from "../../interfaces/PantryIngredient";
+import type { PantryIngredient } from "../../interfaces/Ingredient";
 
 async function getPantryIngredients(query: string) {
     try {

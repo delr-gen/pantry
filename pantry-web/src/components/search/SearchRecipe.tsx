@@ -30,7 +30,6 @@ async function getPantryRecipes(offset: number, limit: number, query: string, se
     }    
 }
 
-
 async function getRecipeLength(query: string, selected: number[]) {
     try {
         const url = new URL(`${import.meta.env.VITE_API_URL}/api/recipelength`);
@@ -57,7 +56,7 @@ async function getRecipeLength(query: string, selected: number[]) {
 interface SearchRecipeProps {
     offset: number,
     limit: number,
-    filter: number[],
+    filter: Map<number, string>,
     ingredientListIsUpdated: boolean,
     setOffset(offset: number): void,
     setPage(page: number): void,
@@ -85,6 +84,7 @@ export default function SearchRecipe( {offset, limit, filter, ingredientListIsUp
         return () => clearTimeout(timeOutId);
     }, [recipeQuery, filter])
 
+
     // change recipe list view when offset or pantry ingredients change
     useEffect(() => {
             handlePantryRecipeChange();
@@ -92,17 +92,18 @@ export default function SearchRecipe( {offset, limit, filter, ingredientListIsUp
 
     // gets length of recipes retrieved to determine if right offset button should be disabled
     useEffect(() => {
-            getRecipeLength(recipeQuery, filter).then(response => setRecipeLength(response));
+        getRecipeLength(recipeQuery, Array.from(filter.keys())).then(response => setRecipeLength(response));
     })
 
     // retrieves recipes from backend based on the parameters and updates recipe list view
     function handlePantryRecipeChange() {
-        getPantryRecipes(offset, limit, recipeQuery, filter).then(
+        const filterIds = Array.from(filter.keys());
+        getPantryRecipes(offset, limit, recipeQuery, filterIds).then(
             (data: Recipe[]) => {
                 setListRecipes(data)
             }
         )
-        getRecipeLength(recipeQuery, filter).then(
+        getRecipeLength(recipeQuery, filterIds).then(
             (data) => {
                 setRecipeLength(data);
             }

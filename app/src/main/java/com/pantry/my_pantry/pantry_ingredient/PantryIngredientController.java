@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import com.pantry.my_pantry.ingredient.Ingredient;
+import com.pantry.my_pantry.ingredient.IngredientMapper;
 
 
 @RestController
@@ -164,17 +166,20 @@ public class PantryIngredientController {
     }
 
     @GetMapping("/ingredientids")
-    public List<Integer> getIngredientIdsFromPantry(@RequestParam("pantryIngredientIds") List<Integer> pantryIngedientIds) {
+    public List<Ingredient> getIngredientIdsFromPantry(@RequestParam("pantryIngredientIds") List<Integer> pantryIngedientIds) {
         String query = """
-                SELECT DISTINCT ingredient_id 
-                FROM Pantry_Ingredients  
+                SELECT DISTINCT ingredient_id, name
+                FROM Pantry_Ingredients
+                LEFT JOIN Ingredients 
+                USING (ingredient_id)
                 WHERE pantry_ingredient_id IN (:pantryIngedientIds);
         """;
 
         MapSqlParameterSource parameters = new MapSqlParameterSource();
         parameters.addValue("pantryIngedientIds", pantryIngedientIds);
 
-        List<Integer> ingredients = namedJdbcTemplate.queryForList(query, parameters, Integer.class);
+        IngredientMapper ingredientMapper = new IngredientMapper();
+        List<Ingredient> ingredients = namedJdbcTemplate.query(query, parameters, ingredientMapper);
         return ingredients;
     }
 
