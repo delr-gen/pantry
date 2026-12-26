@@ -1,6 +1,6 @@
 import AddSelectedToFilterButton from "./AddSelectedToFilterButton";
 import ClearFilterButton from "./ClearFilterButton";
-import Button from 'react-bootstrap/Button';
+import SelectedFilters from "./SelectedFilters";
 
 interface FilterProps{
     selected: number[];
@@ -12,8 +12,10 @@ interface FilterProps{
 export default function Filter({ selected, setFilter, filter, setSelected }: FilterProps) {
     return (
         <>
-            {Array.from(filter, ([id, name]) => `${name}: ${id}`)}
-            <br/>
+            <SelectedFilters
+                filter = {filter}
+                setFilter = {setFilter}>
+            </SelectedFilters>
             <AddSelectedToFilterButton
                 setFilter = {setFilter}
                 selected = {selected}
